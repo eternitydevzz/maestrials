@@ -28,6 +28,7 @@ sys.path.append(str(RAIZ / "automatico"))
 import cuenta  # noqa: E402
 import niveles  # noqa: E402
 import supabase_videos  # noqa: E402
+import zernio_clase  # noqa: E402
 from pasada import (PUBLICO, TRABAJO, api, carpeta, descargar,  # noqa: E402
                     esperar_procesado, leer_env, medir)
 
@@ -395,6 +396,24 @@ def publicar(media_id: str, archivo: str) -> None:
             supabase_videos.borrar(archivo)
         except SystemExit as e:   # no es grave: solo ocupa sitio en Supabase
             print(f"  (no se pudo borrar de Supabase: {e})")
+    if zernio_clase.activa():
+        poner_automatizacion(publicado, ficha.get("palabra"), entrada["publicado_en"])
+
+
+def poner_automatizacion(publicado: str, palabra: str | None, publicado_en: str) -> None:
+    """Automatización "clase" de Zernio en el trial recién publicado (decisión de Jose, 29-nov).
+    Si falla, lo publicado ya está apuntado: se para en rojo (GitHub avisa por email) para arreglarlo a mano."""
+    arreglo = f"MT_CUENTA={cuenta.NOMBRE} python automatico/zernio_clase.py --pendientes --desde {publicado_en[:10]}"
+    try:
+        if not palabra:
+            raise SystemExit("la ficha no tiene palabra clave")
+        auto = zernio_clase.crear(publicado, palabra, publicado_en)
+    except SystemExit as e:
+        raise SystemExit(f"PUBLICADO {publicado}, pero SIN automatización de Zernio ({e}). Arreglo: {arreglo}") from None
+    registro = leer_registro()
+    REGISTRO.write_text(json.dumps([{**p, "zernio_automatizacion": auto} if p["publicacion"] == publicado else p
+                                    for p in registro], ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Automatización de Zernio creada: {auto} (palabra {palabra})")
 
 
 def main() -> None:

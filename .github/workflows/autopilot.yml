@@ -41,6 +41,7 @@ jobs:
           IG_USER_ID_CRISTIAN: ${{ secrets.IG_USER_ID_CRISTIAN }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}   # vídeos de Cristian (Supabase Storage)
           GRAPH_BASE: ${{ secrets.GRAPH_BASE }}
+          ZERNIO_API_KEY_CRISTIAN: ${{ secrets.ZERNIO_API_KEY_CRISTIAN }}   # automatización "clase" en cada trial
       - name: Guardar en el repo
         if: always()              # lo publicado se guarda aunque algo falle después
         run: |

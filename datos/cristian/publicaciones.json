@@ -3969,7 +3969,8 @@
    "ig_reels_avg_watch_time": 9650,
    "horas": 3.0,
    "en": "2026-11-29T15:01:29.338338+00:00"
-  }
+  },
+  "zernio_automatizacion": "6b0c43787a79047e21bd70cb"
  },
  {
   "origen": "18646664332000457",
@@ -3994,6 +3995,7 @@
   "archivo": "18058384169517820-f3-df2c70ba.mp4",
   "publicacion": "18141458473654425",
   "enlace": "https://www.instagram.com/reel/DgVGrTnTuhB/",
-  "publicado_en": "2026-11-29T15:02:30.208432+00:00"
+  "publicado_en": "2026-11-29T15:02:30.208432+00:00",
+  "zernio_automatizacion": "6b0c483d66d813d6a80819de"
  }
 ]
