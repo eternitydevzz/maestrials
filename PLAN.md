@@ -293,6 +293,17 @@ Base de datos: una Postgres gratis del Marketplace de Vercel (Neon). Los límite
 - **Fallo de subida arreglado (opción B de Jose):** el panel subía a GitHub con la cuenta activa de `gh` (`jsegomeez-collab`) y GitHub daba 403, así que los cambios del panel no llegaban al autopilot. Ahora `api/_panel/repo.py` usa siempre el token de `eternitydevzz` (sin cambiar la cuenta activa de `gh`). Probado con `git push --dry-run`: antes 403, después permitido.
 - **Sin probar:** Publicar ahora, Editar, Rehacer, Descartar, Añadir ganador e interruptor en el panel de Cristian; los dos paneles haciendo cambios a la vez (los dos usan git en el mismo repo).
 
+### Trials de Jose en 0 visitas (investigado el 29-nov)
+- **Síntoma (Jose, 28-nov):** en @josenews.ai muchos trials se quedan en 0 visitas (Instagram los "detecta" como resubidos); en @cristianews.ai, ninguno.
+- **Datos (registro + historial completo de las dos cuentas por la API, solo lectura):**
+  - Jose: 0 ceros del 9 al 17-nov (26 trials); desde el **18-nov**, 40 de 86. Cristian: 0 de 128 (0 de 89 desde el 18-nov).
+  - Desde el 18-nov, en Jose: vídeo que **ya salió en los 7 días anteriores → 39 de 60 en 0 (65 %)**; vídeo que no → 1 de 26 (4 %). Antes del 18-nov esas mismas resubidas no fallaban (0 de 13). En Cristian, resubidas a 4-6 días → 0 de 76.
+  - **No influye:** la fuerza de los cambios (zoom, velocidad, etc.: mismas medias en los de 0 y los de visitas); que el original esté en el feed (39 % frente a 30 %); otras herramientas resubiendo (las ~3-4 publicaciones diarias ajenas a MaesTrials son vídeos nuevos, no copias).
+- **Conclusión (deducida, no se ve dentro de Instagram):** desde el 18-nov Instagram trata distinto la cuenta de Jose. Coincide con el paso de 3 a 10 al día (17-nov) y con el bloqueo de DMs de ese día. **Pendiente que mire Jose:** "Estado de la cuenta" en la app de Instagram, por si hay un aviso.
+- **Cambio (29-nov, con el "resuelve tú" de Jose; va contra su decisión de 4 días, solo en su cuenta):** `dias_entre_repeticiones` por cuenta en `automatico/cuenta.py`: **Jose 7**, Cristian 4 (sin cambios). Lo usan la regla del autopilot (`fase3/variar.py`), preparar y el "Vuelve el…" del panel. **Para volver atrás:** poner 4 en la cuenta de Jose.
+- **Efecto esperado:** con 42 vídeos, unos 6 trials al día en Jose (no 10). Se liberan 3 el 29-nov, 1 el 30-nov, 1 el 1-dic y 8-10 al día desde el 2-dic: **esos 3 días habrá huecos vacíos (email en rojo)**.
+- **Sin verificar:** si 7 días bastan. Desde el 18-nov ningún vídeo de Jose se resubió con 7+ días de separación, así que no hay datos de ese caso. **Medir hacia el 5-dic:** % de trials de Jose en 0 con la regla de 7 días. Si sigue alto → subir a 14 días o conseguir vídeos nuevos; si baja a casi 0 → probar a bajar a 5-6 días.
+
 ## 6. Riesgos
 - **R1.** Instagram puede bajar el alcance o desactivar los Trial Reels si se abusa (lo avisan las condiciones de TrialPilot). Por eso se empieza con 3 al día.
 - **R2.** Que las variaciones no superen la huella de Instagram → versiones en 0. Se mide en la Fase 3.

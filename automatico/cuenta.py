@@ -20,7 +20,11 @@ CUENTAS = {
              "idioma": "en español de España (palabras de España como ordenador, móvil o vale; tutea al lector)",
              "ubicacion_id": "112446056797834",   # página de lugar "Madrid" (la misma que Cristian)
              "videos_en_supabase": True, "gancho_sin": ["gratis", "gratuit"],
-             "minutos_entre_subidas": 30},
+             "minutos_entre_subidas": 30,
+             # 29-nov (Claude, con el "resuelve tú" de Jose; antes 4, decisión de Jose): desde el 18-nov Instagram deja
+             # en 0 visitas el 65 % de los trials de un vídeo que ya salió en los 7 días anteriores (39 de 60) y solo
+             # el 4 % de los que no (1 de 26). Antes del 18-nov esas resubidas no fallaban (0 de 13). Para volver: 4.
+             "dias_entre_repeticiones": 7},
     # Cristian (decisión de Jose, 13-nov): público de España → español de España y ubicación Madrid
     "cristian": {"arroba": "@cristianews.ai", "carpeta": "cristian", "ig_id": "17841431048478322",
                  "idioma": "en español de España (palabras de España como ordenador, móvil o vale; tutea al lector)",
@@ -30,7 +34,10 @@ CUENTAS = {
                  # 15-nov: sin "gratis" en el gancho (Jose quiere tráfico cualificado, aunque con "gratis" hubo más visitas)
                  "gancho_sin": ["gratis", "gratuit"],
                  # 15-nov: con 10 huecos de hora en hora, 45 min bloqueaba el hueco siguiente si uno salía con retraso
-                 "minutos_entre_subidas": 30},
+                 "minutos_entre_subidas": 30,
+                 # 29-nov: igual que siempre (decisión de Jose). En su cuenta las resubidas a 4 días no se quedan
+                 # en 0 (0 de 89 trials desde el 18-nov).
+                 "dias_entre_repeticiones": 4},
 }
 
 NOMBRE = (os.environ.get("MT_CUENTA") or "jose").strip().lower()
@@ -41,6 +48,7 @@ ARROBA = _CUENTA["arroba"]
 IDIOMA = _CUENTA["idioma"]
 UBICACION_ID = _CUENTA["ubicacion_id"]
 MINUTOS_ENTRE_SUBIDAS = _CUENTA["minutos_entre_subidas"]
+DIAS_ENTRE_REPETICIONES = _CUENTA["dias_entre_repeticiones"]   # mínimo entre dos trials del mismo vídeo
 GANCHO_SIN = _CUENTA["gancho_sin"]   # palabras que el gancho no puede llevar (en minúsculas, se buscan dentro)
 DATOS = RAIZ / "datos" / _CUENTA["carpeta"]
 VIDEOS = RAIZ / "public" / "v" / _CUENTA["carpeta"]

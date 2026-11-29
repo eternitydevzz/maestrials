@@ -16,7 +16,7 @@ import cuenta  # noqa: E402  (28-nov: cada cuenta lee su carpeta; Jose datos/, C
 
 DATOS = cuenta.DATOS
 TRABAJO = RAIZ / "trabajo"
-DIAS_MINIMOS = 4                                   # decisión de Jose
+DIAS_MINIMOS = cuenta.DIAS_ENTRE_REPETICIONES      # 29-nov: por cuenta (Jose 7, Cristian 4), igual que el autopilot
 CAMBIOS_FASE1 = {"velocidad": 1.05, "inicio_s": 0.0}   # la versión de la bolsa (fase1/pasada.py)
 HORAS_RESULTADO = 24
 

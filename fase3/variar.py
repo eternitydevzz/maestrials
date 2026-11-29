@@ -33,7 +33,8 @@ from pasada import (PUBLICO, TRABAJO, api, carpeta, descargar,  # noqa: E402
 
 URL_PUBLICA = cuenta.URL_VIDEOS
 REGISTRO = cuenta.DATOS / "publicaciones.json"   # en el repo: lo leen y escriben el PC y GitHub Actions
-DIAS_MINIMOS = 4                  # decisión de Jose: mínimo 4 días entre publicaciones del mismo vídeo
+# Mínimo de días entre publicaciones del mismo vídeo, por cuenta (29-nov: Jose 7, Cristian 4; ver cuenta.py).
+DIAS_MINIMOS = cuenta.DIAS_ENTRE_REPETICIONES
 # 16-nov (Jose): margen de 1 h. El mismo hueco 4 días después llegaba 1-2 min antes de cumplir los 4 días exactos,
 # se bloqueaba (email en rojo) y salía 1 h tarde.
 MARGEN_REGLA_H = 1
